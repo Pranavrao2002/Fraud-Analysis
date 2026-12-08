@@ -10,18 +10,19 @@ Analysis of 25,000 card transactions (130 fraud cases, ~0.5%) to understand wher
 
 ## Repository structure
 ```
-notebooks/Fraud_Analysis.ipynb          Full analysis (cleaning, EDA, rule flags, models)
-data/fraud_clean_for_powerbi.csv        Cleaned dataset with engineered features and model scores
-data/flag_method_metrics.csv            Precision/recall/lift for each rule-based flag
-data/model_metrics.csv                  Cross-validated and test metrics for each model
+Fraud_Analysis.ipynb            Full analysis (cleaning, EDA, rule flags, models)
+fraud_clean_for_powerbi.csv     Cleaned dataset with engineered features and model scores
+flag_method_metrics.csv         Precision/recall/lift for each rule-based flag
+model_metrics.csv               Cross-validated and test metrics for each model
+requirements.txt                Python dependencies
 ```
 
 ## How to run
 ```bash
-git clone <your-repo-url>
-cd fraud-analysis
+git clone https://github.com/Pranavrao2002/Fraud-Analysis.git
+cd Fraud-Analysis
 pip install -r requirements.txt
-jupyter notebook notebooks/Fraud_Analysis.ipynb
+jupyter notebook Fraud_Analysis.ipynb
 ```
 In the notebook, set `DATA_PATH` to `../data/fraud_clean_for_powerbi.csv`, then Run All.
 

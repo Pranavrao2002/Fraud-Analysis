@@ -4,8 +4,8 @@ Analysis of 25,000 card transactions (130 fraud cases, ~0.5%) to understand wher
 
 ## Key findings
 - **Missing device trust score is the strongest signal.** 331 transactions had no device score, yet they contain 61 of the 130 fraud cases. Dropping those rows would have thrown away almost half the fraud.
-- **Simple amount-based rules work poorly.** Z-score and IQR flags on `amount` have precision of roughly 0.7–2% (see `data/flag_method_metrics.csv`).
-- **Models need the missing-value flag.** Logistic regression with the flag reaches test AUC 0.76 / AP 0.36; without it, AP falls to 0.01 (see `data/model_metrics.csv`).
+- **Simple amount-based rules work poorly.** Z-score and IQR flags on `amount` have precision of roughly 0.7–2% (see `flag_method_metrics.csv`).
+- **Models need the missing-value flag.** Logistic regression with the flag reaches test AUC 0.76 / AP 0.36; without it, AP falls to 0.01 (see `model_metrics.csv`).
 - Fraud rate is highest in Luxury (0.88%) and Gaming (0.76%) categories.
 
 ## Repository structure
@@ -24,7 +24,7 @@ cd Fraud-Analysis
 pip install -r requirements.txt
 jupyter notebook Fraud_Analysis.ipynb
 ```
-In the notebook, set `DATA_PATH` to `../data/fraud_clean_for_powerbi.csv`, then Run All.
+Keep fraud_clean_for_powerbi.csv in the same folder as the notebook, then Run All.
 
 ## Methods
 1. Data understanding and summary statistics
